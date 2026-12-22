@@ -12,8 +12,8 @@ jobs:
       - run: |
           set -euo pipefail
           mkdir parts out
-          gh release download v5 --repo "$GITHUB_REPOSITORY" --pattern "*.part*" --dir parts
-          for f in VisualityAI-0.1.6-x64.dmg VisualityAI-0.1.6-arm64.dmg VisualityAI-0.1.6-x64.zip VisualityAI-0.1.6-arm64.zip; do cat parts/"$f".part* > "out/$f"; done
+          gh release download v6 --repo "$GITHUB_REPOSITORY" --pattern "VisualityAI-0.1.7-*.part*" --dir parts
+          for f in VisualityAI-0.1.7-x64.dmg VisualityAI-0.1.7-arm64.dmg VisualityAI-0.1.7-x64.zip VisualityAI-0.1.7-arm64.zip; do cat parts/"$f".part* > "out/$f"; done
           sha256sum out/*
-          gh release upload v5 out/* --repo "$GITHUB_REPOSITORY" --clobber
-          for p in parts/*; do gh release delete-asset v5 "$(basename "$p")" --repo "$GITHUB_REPOSITORY" -y; done
+          gh release upload v6 out/* --repo "$GITHUB_REPOSITORY" --clobber
+          for p in parts/*; do gh release delete-asset v6 "$(basename "$p")" --repo "$GITHUB_REPOSITORY" -y; done
